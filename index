@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Value-Added Tax – NIRC Summary Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --border: #d4d0c4;
+    --text: #1a1916;
+    --muted: #6b6860;
+    --accent-blue: #1a5fa8;
+    --accent-blue-bg: #e8f0fb;
+    --accent-green: #1a6b3a;
+    --accent-green-bg: #e4f5ec;
+    --accent-red: #9b1c1c;
+    --accent-red-bg: #fde8e8;
+    --accent-amber: #7c4a00;
+    --accent-amber-bg: #fef3e2;
+    --accent-purple: #4a2d8a;
+    --accent-purple-bg: #eeebfc;
+    --accent-teal: #0f5e52;
+    --accent-teal-bg: #e0f5f0;
+    --tag-zero: #0a5e42;
+    --tag-zero-bg: #d1fae5;
+    --tag-exempt: #7c1d13;
+    --tag-exempt-bg: #fde8e8;
+    --tag-taxable: #1e3a5f;
+    --tag-taxable-bg: #dbeafe;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 20px;
+  }
+
+  .page-header {
+    background: var(--text);
+    color: #fff;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .page-header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  .page-header .sub {
+    font-size: 10px;
+    opacity: 0.65;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 6px 10px;
+    font-weight: 600;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-header.blue { background: var(--accent-blue-bg); color: var(--accent-blue); }
+  .card-header.green { background: var(--accent-green-bg); color: var(--accent-green); }
+  .card-header.red { background: var(--accent-red-bg); color: var(--accent-red); }
+  .card-header.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+  .card-header.purple { background: var(--accent-purple-bg); color: var(--accent-purple); }
+  .card-header.teal { background: var(--accent-teal-bg); color: var(--accent-teal); }
+  .card-header.dark { background: #1a1916; color: #fff; }
+
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot.blue { background: var(--accent-blue); }
+  .dot.green { background: var(--accent-green); }
+  .dot.red { background: var(--accent-red); }
+  .dot.amber { background: var(--accent-amber); }
+  .dot.purple { background: var(--accent-purple); }
+  .dot.teal { background: var(--accent-teal); }
+
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table.data th {
+    background: #f0ede5;
+    font-weight: 600;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  table.data td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #ece9e0;
+    vertical-align: top;
+    font-size: 10.5px;
+  }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data tr:hover td { background: #faf8f4; }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .tag.zero { background: var(--tag-zero-bg); color: var(--tag-zero); }
+  .tag.exempt { background: var(--tag-exempt-bg); color: var(--tag-exempt); }
+  .tag.taxable { background: var(--tag-taxable-bg); color: var(--tag-taxable); }
+  .tag.note { background: #f0ede5; color: #5a5650; }
+
+  .list-card { padding: 8px 10px; }
+  .list-item {
+    display: flex;
+    gap: 7px;
+    padding: 3px 0;
+    border-bottom: 1px solid #f0ede5;
+    align-items: flex-start;
+    font-size: 10.5px;
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    min-width: 18px;
+    padding-top: 1px;
+  }
+
+  .formula-box {
+    background: #1a1916;
+    color: #e8e4da;
+    padding: 10px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    line-height: 1.8;
+  }
+  .formula-box .line { padding: 1px 0; }
+  .formula-box .line.sep { border-top: 1px solid #3a3830; margin: 4px 0; }
+  .formula-box .label { color: #888; font-size: 9px; }
+  .formula-box .hl { color: #7dd3b0; }
+  .formula-box .dim { color: #666; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; }
+  .two-col > div { padding: 8px 10px; border-right: 1px solid var(--border); }
+  .two-col > div:last-child { border-right: none; }
+  .section-title { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 5px; }
+
+  .badge-row { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 10px; }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 10px;
+    border-bottom: 1px solid #f0ede5;
+    font-size: 10.5px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .k { color: var(--muted); }
+  .info-row .v { font-weight: 500; text-align: right; max-width: 60%; }
+
+  .exempt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .exempt-item {
+    padding: 5px 8px;
+    border-bottom: 1px solid #ece9e0;
+    border-right: 1px solid #ece9e0;
+    font-size: 10px;
+    display: flex;
+    gap: 5px;
+    align-items: flex-start;
+  }
+  .exempt-item:nth-child(3n) { border-right: none; }
+  .exempt-item .n { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--muted); min-width: 20px; }
+
+  .footer-note {
+    margin-top: 12px;
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <h1>Value-Added Tax</h1>
+    <div class="sub">Title IV, NIRC of 1997 · As amended by TRAIN, CREATE, CREATE MORE, EOPT & VAT on Digital Services Laws</div>
+  </div>
+  <div class="sub" style="text-align:right">Sections 105–115</div>
+</div>
+
+<!-- ROW 1: Persons Liable + Rate Structure + Computation -->
+<div class="grid-3">
+
+  <div class="card">
+    <div class="card-header blue"><div class="dot blue"></div> Sec. 105 – Persons Liable</div>
+    <div class="list-card">
+      <div class="list-item"><div class="list-num">—</div><div>Any person who <strong>sells, barters, exchanges, leases</strong> goods/properties or <strong>renders services</strong> (incl. digital services) in the course of trade or business</div></div>
+      <div class="list-item"><div class="list-num">—</div><div>Any person who <strong>imports goods</strong> (regardless of purpose)</div></div>
+      <div class="list-item"><div class="list-num">—</div><div>VAT is an <strong>indirect tax</strong>; may be shifted/passed on to buyer, transferee, or lessee</div></div>
+      <div class="list-item"><div class="list-num">—</div><div><em>"In the course of trade or business"</em> = regular conduct of commercial/economic activity, including incidental transactions; covers nonprofits & gov't entities</div></div>
+      <div class="list-item"><div class="list-num">—</div><div>Services by <strong>nonresident foreign persons</strong> rendered in PH = deemed in the course of trade or business</div></div>
+      <div class="list-item"><div class="list-num">—</div><div><strong>Digital services</strong> by nonresident providers = deemed performed in PH if <em>consumed</em> in PH</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header dark">Rate &amp; Tax Base Overview</div>
+    <table class="data">
+      <tr><th>Transaction Type</th><th>Sec.</th><th>Rate</th><th>Tax Base</th></tr>
+      <tr><td>Sale of Goods / Properties</td><td>106</td><td><span class="tag taxable">12%</span></td><td>Gross Sales (excl. VAT; incl. excise tax)</td></tr>
+      <tr><td>Sale of Services / Lease of Properties</td><td>108</td><td><span class="tag taxable">12%</span></td><td>Gross Sales (contract price, rent, royalty; excl. VAT &amp; third-party reimbursements)</td></tr>
+      <tr><td>Importation of Goods</td><td>107</td><td><span class="tag taxable">12%</span></td><td>Landed Cost = Dutiable Value + Customs Duties + Excise Taxes + Other Legal Charges</td></tr>
+      <tr><td>Zero-Rated Sales</td><td>106(A)(2), 108(B)</td><td><span class="tag zero">0%</span></td><td>Same bases above; eligible for input VAT refund/credit</td></tr>
+      <tr><td>Exempt Transactions</td><td>109</td><td><span class="tag exempt">Exempt</span></td><td>N/A – no output VAT; input VAT not creditable</td></tr>
+    </table>
+    <div class="formula-box">
+      <div class="line"><span class="label">OUTPUT VAT</span> = Gross Sales × 12%</div>
+      <div class="line dim">&nbsp;&nbsp;or (if VAT-inclusive) Gross Amount × 12/112</div>
+      <div class="line sep"></div>
+      <div class="line"><span class="hl">VAT PAYABLE</span> = Output VAT – Creditable Input VAT</div>
+      <div class="line dim">&nbsp;&nbsp;If Input > Output → carry over excess to next quarter</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header amber"><div class="dot amber"></div> Sec. 106(B) – Transactions Deemed Sale</div>
+    <table class="data">
+      <tr><th>#</th><th>Transaction</th><th>VAT Base</th></tr>
+      <tr><td>1</td><td>Transfer/use/consumption <em>not</em> in the course of business of goods originally intended for business use/sale</td><td>Market Value</td></tr>
+      <tr><td>2a</td><td>Distribution to <strong>shareholders/investors</strong> as share in profits of VAT-registered person</td><td>Market Value</td></tr>
+      <tr><td>2b</td><td>Distribution to <strong>creditors</strong> in payment of debt</td><td>Market Value</td></tr>
+      <tr><td>3</td><td><strong>Consignment</strong> of goods where actual sale is NOT made within <em>60 days</em> from consignment date</td><td>Market Value</td></tr>
+      <tr><td>4</td><td><strong>Retirement/cessation</strong> of business — inventories of taxable goods existing at time of cessation</td><td>Lower of Acquisition Cost or Market Value</td></tr>
+    </table>
+    <div class="list-card" style="padding-top:4px">
+      <div class="list-item"><div class="list-num">106(C)</div><div>Tax also applies to goods disposed of or existing when a VAT-registered person's status <strong>changes or is terminated</strong></div></div>
+      <div class="list-item"><div class="list-num">106(D)</div><div>Sales returns, allowances &amp; <strong>sales discounts</strong> (indicated on invoice at time of sale; not contingent on future event) deductible from gross sales within the same quarter</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ROW 2: Zero-Rated Goods + Zero-Rated Services -->
+<div class="grid-2">
+
+  <div class="card">
+    <div class="card-header green"><div class="dot green"></div> Sec. 106(A)(2) – Zero-Rated Sales of Goods (by VAT-Reg. Persons)</div>
+    <table class="data">
+      <tr><th>#</th><th>Transaction</th><th>Key Condition</th></tr>
+      <tr><td>(1)</td><td>Actual <strong>export</strong> of goods from PH to foreign country</td><td>Paid in acceptable foreign currency; accounted per BSP rules</td></tr>
+      <tr><td>(2)</td><td>Sale of <strong>raw materials/packaging</strong> to nonresident buyer for delivery to local export-oriented enterprise for processing/repacking in PH</td><td>Paid in acceptable foreign currency; accounted per BSP rules</td></tr>
+      <tr><td>(3)</td><td>Sale of <strong>goods</strong> to export-oriented enterprise</td><td>Export sales ≥ 70% of total annual production of preceding year; goods directly attributable to export activity; DTI-EMB to determine compliance</td></tr>
+      <tr><td>(4)</td><td>Sale of <strong>goods, supplies, equipment &amp; fuel</strong> to international shipping/air transport operators</td><td>Goods must be used exclusively for international shipping/air transport</td></tr>
+      <tr><td>(5)</td><td>Sales to <strong>bonded manufacturing warehouses</strong> of export-oriented enterprises</td><td>—</td></tr>
+      <tr><td>(b)</td><td>Sales to persons/entities <strong>exempt under special laws or international agreements</strong></td><td>Exemption must effectively subject sale to 0% rate</td></tr>
+      <tr><td>(c)</td><td>Sales to <strong>offshore gaming licensees</strong> subject to gaming tax (Sec. 125-A)</td><td>—</td></tr>
+      <tr><td>(d)</td><td>Sales subject to 0% VAT under <strong>special laws</strong></td><td>—</td></tr>
+    </table>
+    <div style="padding:6px 10px; font-size:10px; color:var(--muted); border-top:1px solid var(--border);">
+      5% of total VAT collection (BIR+BOC) from preceding year auto-appropriated for VAT refund; unused funds revert to General Fund
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header green"><div class="dot green"></div> Sec. 108(B) – Zero-Rated Sale of Services (by VAT-Reg. Persons)</div>
+    <table class="data">
+      <tr><th>#</th><th>Transaction</th><th>Key Condition</th></tr>
+      <tr><td>(1)</td><td><strong>Processing/manufacturing/repacking</strong> for persons doing business outside PH; goods subsequently exported</td><td>Paid in acceptable foreign currency; accounted per BSP</td></tr>
+      <tr><td>(2)</td><td>Services rendered to person <strong>engaged in business outside PH</strong> or nonresident not in PH when performed</td><td>Paid in acceptable foreign currency; accounted per BSP</td></tr>
+      <tr><td>(3)</td><td>Services to persons/entities <strong>exempt under special laws or international agreements</strong></td><td>Exemption must effectively subject service to 0%</td></tr>
+      <tr><td>(4)</td><td>Services to persons engaged in <strong>international shipping/air transport</strong>, incl. lease of property</td><td>Services must be used exclusively for international shipping/air transport</td></tr>
+      <tr><td>(5)</td><td>Services for <strong>export-oriented enterprise</strong></td><td>Export sales ≥ 70% of total annual production; directly attributable; DTI-EMB to determine compliance</td></tr>
+      <tr><td>(6)</td><td><strong>Transport of passengers &amp; cargo</strong> by domestic air or sea vessels from PH to foreign country</td><td>—</td></tr>
+      <tr><td>(7)</td><td>Sale of <strong>power/fuel from renewable energy</strong> sources (biomass, solar, wind, hydro, geothermal, ocean, fuel cells, hydrogen)</td><td>—</td></tr>
+      <tr><td>(8)</td><td>Sales subject to 0% VAT under <strong>special laws</strong></td><td>—</td></tr>
+      <tr><td>(9)</td><td>Services to <strong>offshore gaming licensees</strong> subject to gaming tax (Sec. 125-A)</td><td>Includes accredited service providers under Sec. 27(G)</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- ROW 3: VAT on Importation + Digital Services -->
+<div class="grid-2">
+
+  <div class="card">
+    <div class="card-header blue"><div class="dot blue"></div> Sec. 107 – VAT on Importation</div>
+    <div class="formula-box" style="font-size:10.5px">
+      <div class="line"><span class="label">LANDED COST (VAT BASE):</span></div>
+      <div class="line">&nbsp;&nbsp;Dutiable Value (value used by BOC for tariff &amp; customs duties)</div>
+      <div class="line">&nbsp;&nbsp;+ Customs Duties</div>
+      <div class="line">&nbsp;&nbsp;+ Excise Taxes (if any)</div>
+      <div class="line">&nbsp;&nbsp;+ Other Legal Charges</div>
+      <div class="line sep"></div>
+      <div class="line"><span class="hl">× 12% = VAT on Importation</span></div>
+      <div class="line dim">&nbsp;&nbsp;If customs duties based on quantity/volume → use landed cost + excise taxes</div>
+    </div>
+    <table class="data">
+      <tr><th>Item</th><th>Detail</th></tr>
+      <tr><td>Taxpayer liable</td><td>Importer (whether for personal or business use; whether VAT or non-VAT registered)</td></tr>
+      <tr><td>When taxed</td><td>On every importation; regardless of use or importer's registration status</td></tr>
+      <tr><td>To whom paid</td><td>Bureau of Customs (BOC)</td></tr>
+      <tr><td>When paid</td><td>Prior to release of goods from customs custody</td></tr>
+      <tr><td>Tax-free importation subsequently sold to non-exempt</td><td>Purchaser/transferee/recipient becomes the importer; liable for internal revenue tax; tax constitutes a <strong>lien</strong> on the goods superior to all other liens</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header purple"><div class="dot purple"></div> Sec. 108-A/B – Digital Services</div>
+    <table class="data">
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td><strong>Digital Service</strong></td><td>Service supplied over internet/electronic network using IT, where supply is essentially automated. Includes: (1) Online search engine, (2) Online marketplace/e-marketplace, (3) Cloud service, (4) Online media &amp; advertising, (5) Online platform, (6) Digital goods</td></tr>
+      <tr><td><strong>Digital Service Provider (DSP)</strong></td><td>Resident or nonresident supplier of digital services subject to VAT in PH</td></tr>
+      <tr><td><strong>Nonresident DSP</strong></td><td>DSP with no physical presence in PH</td></tr>
+    </table>
+    <table class="data" style="margin-top:1px">
+      <tr><th>Rule</th><th>Detail</th></tr>
+      <tr><td>General liability</td><td>DSP (resident or nonresident) = liable for assessing, collecting &amp; remitting VAT on digital services consumed in PH (Sec. 108-A)</td></tr>
+      <tr><td>Nonresident DSP: non-VAT consumers</td><td>Nonresident DSP must withhold &amp; remit VAT if consumers are non-VAT-registered (Sec. 108-B)</td></tr>
+      <tr><td>Nonresident DSP: VAT-registered consumers</td><td>Reverse charge applies → VAT-registered buyer withholds &amp; remits (Sec. 114(D)); must remit within 10 days after end of month withholding was made</td></tr>
+      <tr><td>Online marketplace liability</td><td>If nonresident DSP controls key aspects of supply AND sets terms/conditions OR is involved in ordering/delivery of goods → liable for VAT on nonresident seller transactions through platform</td></tr>
+      <tr><td>Input VAT</td><td>Nonresident DSPs are <strong>NOT</strong> allowed to claim creditable input tax</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- ROW 4: VAT Exempt Transactions -->
+<div style="margin-bottom:12px">
+  <div class="card">
+    <div class="card-header red"><div class="dot red"></div> Sec. 109 – VAT-Exempt Transactions (A–DD)</div>
+    <div class="exempt-grid">
+      <div class="exempt-item"><span class="n">(A)</span><span>Sale/importation of <strong>agricultural &amp; marine food products</strong> in original state; livestock &amp; poultry for food; breeding stock &amp; genetic materials. (Incl. frozen, dried, salted, smoked; polished rice, corn grits, raw cane sugar, molasses, ordinary salt, copra)</span></div>
+      <div class="exempt-item"><span class="n">(B)</span><span>Sale/importation of <strong>fertilizers; seeds, seedlings, fingerlings; fish, prawn, livestock &amp; poultry feeds</strong> incl. ingredients used for finished feeds (excl. specialty feeds for race horses, fighting cocks, aquarium fish, zoo animals, pets)</span></div>
+      <div class="exempt-item"><span class="n">(C)</span><span>Importation of <strong>personal &amp; household effects</strong> of residents returning from abroad &amp; NRCs resettling in PH (must be exempt from customs duties under TCCP)</span></div>
+      <div class="exempt-item"><span class="n">(D)</span><span>Importation of <strong>professional instruments, tools of trade, wearing apparel, domestic animals &amp; personal effects</strong> by persons coming to settle in PH or overseas Filipinos (not for barter or sale; vehicles, vessels, aircraft, machineries excluded)</span></div>
+      <div class="exempt-item"><span class="n">(E)</span><span>Services subject to <strong>percentage tax under Title V</strong></span></div>
+      <div class="exempt-item"><span class="n">(F)</span><span>Services by <strong>agricultural contract growers &amp; milling</strong> of palay into rice, corn into grits, sugar cane into raw sugar</span></div>
+      <div class="exempt-item"><span class="n">(G)</span><span><strong>Medical, dental, hospital &amp; veterinary services</strong> (except those rendered by professionals)</span></div>
+      <div class="exempt-item"><span class="n">(H)</span><span><strong>Educational services</strong> (incl. online courses/seminars/trainings) by DepEd/CHED/TESDA-accredited private institutions &amp; govt educational institutions; sale of online subscription-based services to DepEd, CHED, TESDA, &amp; recognized educational institutions</span></div>
+      <div class="exempt-item"><span class="n">(I)</span><span>Services pursuant to <strong>employer-employee relationship</strong></span></div>
+      <div class="exempt-item"><span class="n">(J)</span><span>Services by <strong>regional/area HQ</strong> of multinational corporations acting as supervisory, communications, coordinating centers for affiliates in Asia-Pacific (must NOT earn/derive income from PH)</span></div>
+      <div class="exempt-item"><span class="n">(K)</span><span>Transactions exempt under <strong>international agreements</strong> or <strong>special laws</strong> (excl. PD 529)</span></div>
+      <div class="exempt-item"><span class="n">(L)</span><span>Sales by <strong>agricultural cooperatives</strong> (CDA-registered) to members &amp; non-members; importation of direct farm inputs, machineries &amp; equipment directly for production/processing</span></div>
+      <div class="exempt-item"><span class="n">(M)</span><span>Gross receipts from <strong>lending activities</strong> by CDA-registered credit/multi-purpose cooperatives</span></div>
+      <div class="exempt-item"><span class="n">(N)</span><span>Sales by <strong>non-agricultural, non-electric &amp; non-credit cooperatives</strong> (CDA-registered); share capital contribution of each member ≤ ₱15,000</span></div>
+      <div class="exempt-item"><span class="n">(O)</span><span>Export sales by <strong>non-VAT-registered</strong> persons</span></div>
+      <div class="exempt-item"><span class="n">(P)</span><span>Sale of <strong>real properties</strong>: (i) not primarily held for sale/lease in ordinary course; (ii) socialized housing (RA 7279); (iii) residential lot ≤ ₱1.5M; (iv) house &amp; lot / residential dwellings ≤ ₱2.5M (thresholds adjusted via CPI every 3 years; currently ≈ ₱3.6M per RR 1-2024)</span></div>
+      <div class="exempt-item"><span class="n">(Q)</span><span>Lease of <strong>residential units</strong> with monthly rental ≤ <strong>₱15,000</strong></span></div>
+      <div class="exempt-item"><span class="n">(R)</span><span>Sale, importation, printing/publication of <strong>books, newspapers, magazines, journals</strong> &amp; educational reading materials covered by UNESCO agreement (incl. digital/electronic format; not principally for paid ads)</span></div>
+      <div class="exempt-item"><span class="n">(S)</span><span>Transport of passengers by <strong>international carriers</strong></span></div>
+      <div class="exempt-item"><span class="n">(T)</span><span>Sale, importation or lease of <strong>passenger/cargo vessels &amp; aircraft</strong>, incl. engine, equipment &amp; spare parts for domestic/international transport operations</span></div>
+      <div class="exempt-item"><span class="n">(U)</span><span>Importation of <strong>fuel, goods &amp; supplies</strong> used for international shipping/air transport operations</span></div>
+      <div class="exempt-item"><span class="n">(V)</span><span>Services of <strong>banks, non-bank FIs performing quasi-banking functions</strong>, and other non-bank FIs (incl. digital platform services)</span></div>
+      <div class="exempt-item"><span class="n">(W)</span><span>Sale/lease of goods &amp; services to <strong>senior citizens</strong> (RA 9994) and <strong>PWDs</strong> (RA 10754)</span></div>
+      <div class="exempt-item"><span class="n">(X)</span><span>Transfer of property pursuant to <strong>Sec. 40(C)(2)</strong> (tax-free exchanges per merger/consolidation)</span></div>
+      <div class="exempt-item"><span class="n">(Y)</span><span><strong>Association dues, membership fees &amp; assessments</strong> collected by homeowners' associations &amp; condominium corporations</span></div>
+      <div class="exempt-item"><span class="n">(Z)</span><span>Sale of <strong>gold to BSP</strong> (reclassified from 0% to exempt under TRAIN)</span></div>
+      <div class="exempt-item"><span class="n">(AA)</span><span>Sale/importation of <strong>prescription drugs &amp; medicines</strong> for: diabetes, high cholesterol, hypertension (from Jan 1, 2020); cancer, mental illness, tuberculosis, kidney diseases (from Jan 1, 2021). DOH to issue approved list.</span></div>
+      <div class="exempt-item"><span class="n">(BB)</span><span>Sale/importation of <strong>PPE components, COVID-19 drugs/vaccines/medical devices &amp; clinical trial drugs</strong> (Jan 1, 2021 – Dec 31, 2023). DTI certification required for importations.</span></div>
+      <div class="exempt-item"><span class="n">(CC)</span><span>Sale/lease of goods, properties or services where <strong>gross annual sales do not exceed ₱3,000,000</strong> (adjusted via CPI every 3 years). <em>Note: VAT-registered persons may irrevocably elect to waive this exemption for 3 years (Sec. 109(2))</em></span></div>
+      <div class="exempt-item"><span class="n">(DD)</span><span>Importation of goods by an <strong>export-oriented enterprise</strong> with export sales ≥ 70% of total annual production; goods directly attributable to export activity; DTI-EMB to determine compliance</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW 5: Input Tax Credits + Transitional/Presumptive -->
+<div class="grid-2">
+
+  <div class="card">
+    <div class="card-header teal"><div class="dot teal"></div> Sec. 110 – Tax Credits (Input VAT)</div>
+    <table class="data">
+      <tr><th colspan="2">Creditable Input Tax – Sec. 110(A)</th></tr>
+      <tr><td style="width:40%">Eligible purchases</td><td>(i) Goods for sale; (ii) Goods converted to finished product for sale incl. packaging; (iii) Goods as supplies in business; (iv) Materials for sale of services; (v) Goods for use in trade or business</td></tr>
+      <tr><td>Services</td><td>Purchase of services on which VAT has accrued</td></tr>
+      <tr><td>When creditable</td><td>Upon consummation of sale; upon importation; upon payment of compensation/rental/royalty/fee for leased property/services</td></tr>
+      <tr><td>Capital goods amortization</td><td>If aggregate acquisition cost (excl. VAT) exceeds <strong>₱1,000,000</strong>: spread input VAT evenly over month of acquisition + 59 succeeding months (5 years); if useful life &lt; 5 years, spread over that shorter period. Amortization allowed only until Dec 31, 2021; thereafter, apply remaining unamortized input VAT as scheduled.</td></tr>
+      <tr><td>Mixed transactions</td><td>Input VAT directly attributable to VAT transactions = creditable in full; ratable portion for unattributable amounts</td></tr>
+      <tr><td>Excess input VAT</td><td>If input &gt; output → carry over to succeeding quarter/s; for zero-rated sales → may apply for refund or credit against other internal revenue taxes</td></tr>
+      <tr><td>Output VAT credit on uncollected receivables (Sec. 110(D))</td><td>Seller may deduct output VAT on uncollected receivables from next quarter's output VAT after agreed payment period lapses (VAT must have been fully paid; not previously claimed as bad debt deduction). On recovery → add back to output VAT.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header amber"><div class="dot amber"></div> Sec. 111 – Transitional &amp; Presumptive Input Tax</div>
+    <table class="data">
+      <tr><th>Type</th><th>Who</th><th>Rate / Amount</th><th>Notes</th></tr>
+      <tr>
+        <td><strong>Transitional Input VAT</strong></td>
+        <td>Person who becomes liable to VAT or elects to be VAT-registered</td>
+        <td><strong>Higher of:</strong> 2% of beginning inventory value, OR actual VAT paid on goods, materials &amp; supplies</td>
+        <td>Based on beginning inventory filed per Sec. of Finance rules; creditable against output tax; include all inventories (including exempt)</td>
+      </tr>
+      <tr>
+        <td><strong>Presumptive Input VAT</strong></td>
+        <td>Persons/firms engaged in processing/manufacturing of: <em>Sardines, Mackerel, Milk, Refined Sugar, Cooking Oil, Packed Noodle-based Instant Meals</em></td>
+        <td><strong>4%</strong> of gross value in money of purchases of primary agricultural products used as inputs</td>
+        <td>"Processing" = pasteurization, canning, or physical/chemical alteration of product's exterior texture, form, or inner substance to prepare for special use</td>
+      </tr>
+    </table>
+
+    <div class="card-header blue" style="margin-top:1px; border-top:1px solid var(--border)"><div class="dot blue"></div> Sec. 112 – VAT Refund of Input Tax</div>
+    <table class="data">
+      <tr><th>Ground</th><th>Period to Apply</th><th>Key Rules</th></tr>
+      <tr><td>Zero-rated / effectively zero-rated sales</td><td>Within 2 years after close of taxable quarter when sales were made</td><td>Apply for tax credit certificate or cash refund; foreign currency proceeds must be accounted per BSP rules; proportional allocation if mixed sales</td></tr>
+      <tr><td>Cancellation of VAT registration (retirement/cessation)</td><td>Within 2 years from date of cancellation</td><td>Unused input tax → tax credit certificate or cash refund for payment of other internal revenue taxes</td></tr>
+      <tr><td>Commissioner action period</td><td>90 days from submission of certified true copies of invoices &amp; required documents</td><td>Claims classified as low/medium/high-risk; medium &amp; high-risk = subject to audit/verification. If denied → must communicate in writing (legal &amp; factual basis) within 90-day period.</td></tr>
+      <tr><td>Taxpayer reconsideration</td><td>15 days from receipt of full/partial denial to file; Commissioner decides within 15 days</td><td>Failure to file within 15 days → decision becomes final</td></tr>
+      <tr><td>Appeal to CTA</td><td>Within 30 days from receipt of denial of reconsideration; OR after lapse of 90-day period; OR after lapse of 15-day reconsideration period</td><td>BIR officers who fail to act within prescribed periods = punishable under Sec. 269</td></tr>
+      <tr><td>Refund for tourists (Sec. 112-A)</td><td>—</td><td>Non-resident foreign passport holder; goods purchased in accredited stores; taken out within 60 days; minimum purchase per transaction: ₱3,000 (adjusted every 3 years). Refund may be electronic or cash.</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- ROW 6: Invoicing + Return/Payment + Commissioner Powers -->
+<div class="grid-3">
+
+  <div class="card">
+    <div class="card-header blue"><div class="dot blue"></div> Sec. 113 – Invoicing Requirements</div>
+    <table class="data">
+      <tr><th>Requirement</th><th>Detail</th></tr>
+      <tr><td>When to issue</td><td>For every sale, barter, exchange, or lease of goods/properties &amp; every sale/barter/exchange of services (VAT invoice); nonresident DSPs issue digital sales/commercial invoice</td></tr>
+      <tr><td>Required information</td><td>(1) Seller's TIN + VAT registration statement; (2) Total amount (VAT shown separately); "VAT-exempt sale" or "zero-rated sale" marked as applicable; breakdown if mixed; (3) Date, quantity, unit cost, description; (4) For sales ≥ ₱1,000 to VAT-registered buyer: name, address, TIN of purchaser</td></tr>
+      <tr><td>Nonresident DSP invoice</td><td>In lieu of standard requirements: (a) Date; (b) Transaction reference number; (c) Consumer identification; (d) Brief description; (e) Total amount with VAT indication</td></tr>
+    </table>
+    <table class="data" style="margin-top:1px">
+      <tr><th colspan="2">Consequences of Erroneous VAT Invoice – Sec. 113(D)</th></tr>
+      <tr><td>Non-VAT person issues VAT invoice</td><td>Liable for: VAT under Sec. 106/108 (without benefit of input tax credit) + <strong>50% surcharge</strong> under Sec. 248(B); buyer may still claim input VAT if all other info is present on invoice</td></tr>
+      <tr><td>VAT-registered person issues VAT invoice for exempt transaction without "VAT-exempt sale" label or breakdown</td><td>Liable for VAT as if Sec. 109 did not apply</td></tr>
+      <tr><td>VAT invoice with lacking info (between VAT-reg. persons)</td><td>Issuer liable for non-compliance; buyer may still claim input VAT if lacking info does NOT pertain to: sales amount, VAT amount, name/TIN of buyer &amp; seller, goods description, or date</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header teal"><div class="dot teal"></div> Sec. 114 – Return, Payment &amp; Withholding</div>
+    <table class="data">
+      <tr><th>Item</th><th>Detail</th></tr>
+      <tr><td>Filing</td><td>Quarterly return of gross sales; filed electronically or manually within <strong>25 days</strong> after close of each taxable quarter (effective Jan 1, 2023)</td></tr>
+      <tr><td>Payment</td><td>VAT paid on a <strong>quarterly basis</strong> (effective Jan 1, 2023) — previously monthly; electronically or manually</td></tr>
+      <tr><td>Where to file/pay</td><td>Authorized agent bank, Revenue District Office (RCO), or authorized tax software provider</td></tr>
+      <tr><td>Cancellation of registration</td><td>File return &amp; pay tax due within 25 days from date of cancellation; one consolidated return for principal place of business + all branches</td></tr>
+    </table>
+    <table class="data" style="margin-top:1px">
+      <tr><th colspan="2">Withholding of VAT – Sec. 114(C) &amp; (D)</th></tr>
+      <tr><td>Government withholding</td><td>Government, GOCCs, political subdivisions: creditable withholding at <strong>5% of gross payment</strong> on purchases of goods &amp; services subject to VAT (shifted to creditable system from Jan 1, 2021; previously final). ODA-funded projects exempt.</td></tr>
+      <tr><td>Nonresident lessors/service providers (not registered under Sec. 236)</td><td>Payment of lease/use of properties or services subject to <strong>12% withholding at time of payment</strong></td></tr>
+      <tr><td>Reverse charge — digital services (Sec. 114(D))</td><td>VAT-registered taxpayer purchasing digital services from nonresident DSP must withhold &amp; remit VAT to BIR within <strong>10 days</strong> after end of the month withholding was made</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header red"><div class="dot red"></div> Sec. 115 – Commissioner's Power to Suspend Business</div>
+    <div class="list-card">
+      <div class="section-title">Grounds for suspension / temporary closure</div>
+      <div class="list-item"><div class="list-num">VAT</div><div>(1) Failure to issue invoices; (2) Failure to file VAT return; (3) Understatement of taxable sales by <strong>30% or more</strong> of correct taxable sales for the quarter</div></div>
+      <div class="list-item"><div class="list-num">Any</div><div>Failure to register as required under Sec. 236</div></div>
+      <div class="list-item" style="margin-top:4px"><div class="list-num">—</div><div>Minimum closure: <strong>not less than 5 days</strong>; lifted only upon compliance with Commissioner's requirements</div></div>
+      <div class="list-item"><div class="list-num">DSP</div><div>Power to suspend includes <strong>blocking of digital services</strong> by a digital service provider; implemented by DICT through NTC</div></div>
+    </div>
+
+    <div class="card-header amber" style="border-top:1px solid var(--border)"><div class="dot amber"></div> Key Definitions</div>
+    <table class="data">
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><strong>Input Tax</strong></td><td>VAT due from or paid by a VAT-registered person on: importation of goods, local purchase of goods/services (incl. lease/use of property) from a VAT-registered person; includes transitional input tax</td></tr>
+      <tr><td><strong>Output Tax</strong></td><td>VAT due on the sale or lease of taxable goods/properties or services by a person registered or required to register under Sec. 236</td></tr>
+      <tr><td><strong>Gross Sales (goods)</strong></td><td>Total amount purchaser pays or is obligated to pay, excluding VAT; excise tax forms part of gross sales</td></tr>
+      <tr><td><strong>Gross Sales (services)</strong></td><td>Total contract price, compensation, service fee, rental or royalty for services rendered and properties already supplied, excluding VAT and third-party reimbursements not benefiting seller</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<div class="footer-note">Sources: PwC PH 2025 Tax Code (Sections 105–115) · NIRC of 1997 as amended by TRAIN Law · CREATE Law · CREATE MORE Act · EOPT Law · VAT on Digital Services Law · RA 11590 · RA 11467 · RA 12079</div>
+
+</body>
+</html>
